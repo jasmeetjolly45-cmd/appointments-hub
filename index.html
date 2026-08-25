@@ -22,6 +22,7 @@ body {
     padding: 0;
     width: 100%;
     min-height: 100%;
+
     background: #ffffff;
 }
 
@@ -40,6 +41,8 @@ body {
 /* =========================================================
    OUTER COMPOSITION
    613 × 447
+
+   DO NOT CHANGE THIS GEOMETRY.
 ========================================================= */
 
 .widget-outer {
@@ -66,7 +69,7 @@ body {
    541 × 375
 
    Percentage positioning preserves the beige frame
-   on desktop AND mobile.
+   on desktop and mobile.
 ========================================================= */
 
 .widget-inner {
@@ -90,10 +93,8 @@ body {
 /* =========================================================
    FIXED DESIGN CANVAS
 
-   The entire interface is built at 541 × 375 and
-   scaled as ONE UNIT on smaller screens.
-
-   This prevents mobile clipping.
+   The complete interface remains 541 × 375.
+   It is scaled as one unit on smaller screens.
 ========================================================= */
 
 #app {
@@ -123,7 +124,7 @@ body {
     width: 541px;
     height: 375px;
 
-    padding: 28px 29px;
+    padding: 29px 29px;
 
     overflow: hidden;
 }
@@ -157,25 +158,27 @@ body {
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 34px;
+    font-size: 40px;
 
-    line-height: .9;
+    line-height: .88;
 
     font-weight: 600;
 
-    letter-spacing: -.4px;
+    letter-spacing: -.5px;
+
+    white-space: nowrap;
 }
 
 .subtitle {
-    margin: 7px 0 0;
+    margin: 8px 0 0;
 
-    max-width: 400px;
+    max-width: 440px;
 
-    color: rgba(243,232,213,.67);
+    color: rgba(243,232,213,.68);
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 11px;
+    font-size: 12px;
 
     line-height: 1.2;
 
@@ -184,7 +187,7 @@ body {
 
 
 /* =========================================================
-   INPUT GRID
+   INPUT AREA
 ========================================================= */
 
 .inputs {
@@ -196,9 +199,9 @@ body {
         1fr
         1fr;
 
-    gap: 7px;
+    gap: 8px;
 
-    margin-top: 19px;
+    margin-top: 22px;
 }
 
 .input-group {
@@ -208,24 +211,24 @@ body {
 .input-label {
     display: block;
 
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 
-    color: rgba(243,232,213,.68);
+    color: rgba(243,232,213,.70);
 
-    font-size: 6.5px;
+    font-size: 7px;
 
     line-height: 1;
 
     font-weight: 700;
 
-    letter-spacing: 1.2px;
+    letter-spacing: 1.25px;
 
     text-transform: uppercase;
 }
 
 
 /* =========================================================
-   INPUTS
+   ALL INPUTS
 ========================================================= */
 
 input[type="time"],
@@ -233,13 +236,15 @@ input[type="number"] {
     display: block;
 
     width: 100%;
-    height: 40px;
+    height: 48px;
 
-    padding: 0 9px;
+    margin: 0;
 
-    border: 1px solid rgba(243,232,213,.16);
+    padding: 0 11px;
 
-    border-radius: 4px;
+    border: 1px solid rgba(243,232,213,.18);
+
+    border-radius: 5px;
 
     outline: none;
 
@@ -249,16 +254,17 @@ input[type="number"] {
 
     font-family: "Inter", sans-serif;
 
-    font-size: 10px;
+    font-size: 11px;
 
-    font-weight: 500;
+    font-weight: 600;
 
-    appearance: none;
-    -webkit-appearance: none;
+    line-height: 48px;
 
     transition:
         border-color .18s ease,
         background .18s ease;
+
+    -webkit-text-size-adjust: 100%;
 }
 
 input[type="time"]:focus,
@@ -268,16 +274,91 @@ input[type="number"]:focus {
     background: #144432;
 }
 
-input::placeholder {
-    color: rgba(243,232,213,.35);
+
+/* =========================================================
+   TIME INPUT MOBILE FIX
+
+   Prevent native/mobile browser rendering from making
+   the time text appear vertically or incorrectly aligned.
+========================================================= */
+
+input[type="time"] {
+    direction: ltr;
+
+    writing-mode: horizontal-tb;
+
+    text-orientation: mixed;
+
+    white-space: nowrap;
+
+    text-align: left;
+
+    letter-spacing: 0;
+
+    word-spacing: normal;
+
+    transform: none;
+
+    -webkit-writing-mode: horizontal-tb;
+
+    -webkit-text-orientation: mixed;
+
+    -webkit-appearance: auto;
+
+    appearance: auto;
 }
 
 
-/* Chrome / Safari number arrows */
+/*
+   Keep the time field from becoming vertically oriented
+   inside WebKit-based mobile browsers.
+*/
 
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-    opacity: .55;
+input[type="time"]::-webkit-datetime-edit {
+    display: inline-flex;
+
+    align-items: center;
+
+    direction: ltr;
+
+    writing-mode: horizontal-tb;
+
+    white-space: nowrap;
+
+    height: 100%;
+}
+
+input[type="time"]::-webkit-datetime-edit-fields-wrapper {
+    display: inline-flex;
+
+    align-items: center;
+
+    direction: ltr;
+
+    writing-mode: horizontal-tb;
+
+    white-space: nowrap;
+}
+
+input[type="time"]::-webkit-datetime-edit-text,
+input[type="time"]::-webkit-datetime-edit-hour-field,
+input[type="time"]::-webkit-datetime-edit-minute-field,
+input[type="time"]::-webkit-datetime-edit-ampm-field {
+    direction: ltr;
+
+    writing-mode: horizontal-tb;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   NUMBER INPUT
+========================================================= */
+
+input[type="number"] {
+    appearance: auto;
+    -webkit-appearance: auto;
 }
 
 
@@ -286,11 +367,11 @@ input[type="number"]::-webkit-outer-spin-button {
 ========================================================= */
 
 .input-hint {
-    margin-top: 4px;
+    margin-top: 5px;
 
-    color: rgba(243,232,213,.36);
+    color: rgba(243,232,213,.38);
 
-    font-size: 5.5px;
+    font-size: 5.8px;
 
     line-height: 1.2;
 }
@@ -304,15 +385,15 @@ input[type="number"]::-webkit-outer-spin-button {
     display: block;
 
     width: 100%;
-    height: 36px;
+    height: 42px;
 
-    margin-top: 15px;
+    margin-top: 17px;
 
     padding: 0 15px;
 
     border: 1px solid #D4AF37;
 
-    border-radius: 4px;
+    border-radius: 5px;
 
     background: #D4AF37;
 
@@ -320,11 +401,11 @@ input[type="number"]::-webkit-outer-spin-button {
 
     font-family: "Inter", sans-serif;
 
-    font-size: 7.5px;
+    font-size: 8px;
 
     font-weight: 800;
 
-    letter-spacing: 1.25px;
+    letter-spacing: 1.35px;
 
     text-transform: uppercase;
 
@@ -345,11 +426,78 @@ input[type="number"]::-webkit-outer-spin-button {
 
 
 /* =========================================================
+   SMALL VISUAL CALCULATION GUIDE
+   Uses the previously empty lower area.
+========================================================= */
+
+.planning-guide {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        auto
+        1fr
+        auto
+        1fr
+        auto
+        1fr;
+
+    align-items: center;
+
+    gap: 7px;
+
+    margin-top: 23px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid rgba(243,232,213,.09);
+}
+
+.guide-item {
+    min-width: 0;
+}
+
+.guide-label {
+    color: rgba(243,232,213,.40);
+
+    font-size: 5.5px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+    text-transform: uppercase;
+}
+
+.guide-value {
+    margin-top: 4px;
+
+    color: rgba(243,232,213,.72);
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 13px;
+
+    line-height: 1;
+}
+
+.guide-arrow {
+    color: rgba(212,175,55,.55);
+
+    font-size: 10px;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
    ERROR
 ========================================================= */
 
 .error {
-    min-height: 13px;
+    min-height: 14px;
 
     margin-top: 5px;
 
@@ -388,7 +536,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 29px;
+    font-size: 31px;
 
     line-height: .9;
 
@@ -401,11 +549,11 @@ input[type="number"]::-webkit-outer-spin-button {
 ========================================================= */
 
 .main-result {
-    margin-top: 13px;
+    margin-top: 14px;
 
-    padding: 12px 14px;
+    padding: 13px 15px;
 
-    border: 1px solid rgba(212,175,55,.34);
+    border: 1px solid rgba(212,175,55,.38);
 
     background: #123F30;
 }
@@ -413,7 +561,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .main-result-label {
     color: rgba(243,232,213,.68);
 
-    font-size: 6.5px;
+    font-size: 6.8px;
 
     line-height: 1;
 
@@ -425,19 +573,19 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .main-result-time {
-    margin-top: 3px;
+    margin-top: 4px;
 
     color: #F3E8D5;
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 37px;
+    font-size: 42px;
 
-    line-height: .95;
+    line-height: .9;
 
     font-weight: 600;
 
-    letter-spacing: -.4px;
+    letter-spacing: -.5px;
 }
 
 
@@ -450,15 +598,15 @@ input[type="number"]::-webkit-outer-spin-button {
 
     grid-template-columns: 1fr 1fr;
 
-    gap: 7px;
+    gap: 8px;
 
-    margin-top: 7px;
+    margin-top: 8px;
 }
 
 .summary-card {
-    padding: 8px 10px;
+    padding: 9px 11px;
 
-    border: 1px solid rgba(243,232,213,.11);
+    border: 1px solid rgba(243,232,213,.12);
 
     background: rgba(18,63,48,.82);
 }
@@ -466,7 +614,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .summary-label {
     color: rgba(243,232,213,.55);
 
-    font-size: 5.5px;
+    font-size: 5.7px;
 
     line-height: 1;
 
@@ -478,15 +626,15 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .summary-time {
-    margin-top: 3px;
+    margin-top: 4px;
 
     color: #F3E8D5;
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 20px;
+    font-size: 22px;
 
-    line-height: .95;
+    line-height: .9;
 
     font-weight: 600;
 }
@@ -505,15 +653,15 @@ input[type="number"]::-webkit-outer-spin-button {
         1fr
         .8fr;
 
-    gap: 5px;
+    gap: 6px;
 
-    margin-top: 8px;
+    margin-top: 9px;
 }
 
 .timeline-item {
     min-width: 0;
 
-    padding: 7px 8px;
+    padding: 8px 9px;
 
     border-left: 2px solid rgba(212,175,55,.48);
 
@@ -521,7 +669,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .timeline-icon {
-    font-size: 10px;
+    font-size: 11px;
 
     line-height: 1;
 }
@@ -531,7 +679,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
     color: rgba(243,232,213,.55);
 
-    font-size: 5.5px;
+    font-size: 5.7px;
 
     line-height: 1;
 
@@ -543,11 +691,11 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .timeline-time {
-    margin-top: 3px;
+    margin-top: 4px;
 
     color: #F3E8D5;
 
-    font-size: 7px;
+    font-size: 7.2px;
 
     line-height: 1.25;
 
@@ -560,21 +708,21 @@ input[type="number"]::-webkit-outer-spin-button {
 ========================================================= */
 
 .context-message {
-    margin-top: 7px;
+    margin-top: 8px;
 
     padding: 7px 9px;
 
-    border-top: 1px solid rgba(243,232,213,.1);
+    border-top: 1px solid rgba(243,232,213,.10);
 
-    border-bottom: 1px solid rgba(243,232,213,.1);
+    border-bottom: 1px solid rgba(243,232,213,.10);
 
-    color: rgba(243,232,213,.65);
+    color: rgba(243,232,213,.68);
 
     font-family: "Cormorant Garamond", serif;
 
-    font-size: 9px;
+    font-size: 9.5px;
 
-    line-height: 1.15;
+    line-height: 1.1;
 
     font-style: italic;
 }
@@ -589,25 +737,25 @@ input[type="number"]::-webkit-outer-spin-button {
 
     justify-content: flex-end;
 
-    margin-top: 7px;
+    margin-top: 8px;
 }
 
 .reset-btn {
-    height: 25px;
+    height: 27px;
 
-    padding: 0 13px;
+    padding: 0 14px;
 
-    border: 1px solid rgba(243,232,213,.18);
+    border: 1px solid rgba(243,232,213,.20);
 
     border-radius: 4px;
 
     background: transparent;
 
-    color: rgba(243,232,213,.68);
+    color: rgba(243,232,213,.70);
 
     font-family: "Inter", sans-serif;
 
-    font-size: 6px;
+    font-size: 6.2px;
 
     font-weight: 700;
 
@@ -616,11 +764,6 @@ input[type="number"]::-webkit-outer-spin-button {
     text-transform: uppercase;
 
     cursor: pointer;
-
-    transition:
-        border-color .18s ease,
-        color .18s ease,
-        background .18s ease;
 }
 
 .reset-btn:hover {
@@ -645,11 +788,10 @@ input:focus-visible {
 
 
 /* =========================================================
-   MOBILE
+   MOBILE OUTER COMPOSITION
 
-   The composition itself does NOT change.
-
-   The complete 541 × 375 canvas is scaled by JavaScript.
+   No layout redesign.
+   The whole composition scales proportionally.
 ========================================================= */
 
 @media (max-width: 613px) {
@@ -694,31 +836,15 @@ const DEFAULTS = {
 
 
 /* =========================================================
-   STATE
-========================================================= */
-
-let appointmentTime = "";
-let gettingReady = DEFAULTS.gettingReady;
-let travel = DEFAULTS.travel;
-let buffer = DEFAULTS.buffer;
-
-
-/* =========================================================
-   FORMAT TIME
+   TIME FORMATTER
 ========================================================= */
 
 function formatTime(totalMinutes) {
 
     /*
-       Normalize to a 24-hour clock.
+       Normalize the value into a 24-hour clock.
 
-       This is what makes midnight crossings work.
-
-       Example:
-       00:30 - 60 minutes
-       = -30
-       normalized to 1410
-       = 11:30 PM
+       This correctly handles times crossing midnight.
     */
 
     totalMinutes =
@@ -761,7 +887,7 @@ function formatTime(totalMinutes) {
 
 
 /* =========================================================
-   PARSE TIME INPUT
+   PARSE NATIVE TIME INPUT
 ========================================================= */
 
 function parseTime(timeString) {
@@ -776,16 +902,22 @@ function parseTime(timeString) {
     }
 
 
-    const [
-        hours,
-        minutes
-    ] =
+    const parts =
         timeString
             .split(":")
             .map(Number);
 
 
+    const hours =
+        parts[0];
+
+    const minutes =
+        parts[1];
+
+
     if (
+        !Number.isFinite(hours) ||
+        !Number.isFinite(minutes) ||
         hours < 0 ||
         hours > 23 ||
         minutes < 0 ||
@@ -864,7 +996,7 @@ function formatDuration(
 
 
 /* =========================================================
-   TIMELINE RANGE
+   FORMAT TIME RANGE
 ========================================================= */
 
 function timeRange(
@@ -913,7 +1045,7 @@ function getContextMessage(
 
 
 /* =========================================================
-   RENDER INITIAL SCREEN
+   INITIAL SCREEN
 ========================================================= */
 
 function renderInitial() {
@@ -1052,6 +1184,77 @@ function renderInitial() {
             </button>
 
 
+            <div class="planning-guide">
+
+                <div class="guide-item">
+
+                    <div class="guide-label">
+                        Start
+                    </div>
+
+                    <div class="guide-value">
+                        Get ready
+                    </div>
+
+                </div>
+
+
+                <div class="guide-arrow">
+                    →
+                </div>
+
+
+                <div class="guide-item">
+
+                    <div class="guide-label">
+                        Then
+                    </div>
+
+                    <div class="guide-value">
+                        Buffer
+                    </div>
+
+                </div>
+
+
+                <div class="guide-arrow">
+                    →
+                </div>
+
+
+                <div class="guide-item">
+
+                    <div class="guide-label">
+                        Then
+                    </div>
+
+                    <div class="guide-value">
+                        Travel
+                    </div>
+
+                </div>
+
+
+                <div class="guide-arrow">
+                    →
+                </div>
+
+
+                <div class="guide-item">
+
+                    <div class="guide-label">
+                        Finally
+                    </div>
+
+                    <div class="guide-value">
+                        Arrive
+                    </div>
+
+                </div>
+
+            </div>
+
+
             <div
                 id="error"
                 class="error"
@@ -1071,7 +1274,7 @@ function renderInitial() {
 
 
 /* =========================================================
-   READ AND VALIDATE NUMBER
+   READ NUMBER INPUT
 ========================================================= */
 
 function readDuration(
@@ -1118,7 +1321,7 @@ function readDuration(
 
 
 /* =========================================================
-   CALCULATE
+   CALCULATE TIMELINE
 ========================================================= */
 
 function calculateTimeline() {
@@ -1132,13 +1335,13 @@ function calculateTimeline() {
     error.textContent = "";
 
 
-    const appointment =
+    const appointmentValue =
         document.getElementById(
             "appointment"
         ).value;
 
 
-    if (!appointment) {
+    if (!appointmentValue) {
 
         error.textContent =
             "Please enter your appointment time.";
@@ -1150,7 +1353,7 @@ function calculateTimeline() {
 
     const appointmentMinutes =
         parseTime(
-            appointment
+            appointmentValue
         );
 
 
@@ -1227,13 +1430,11 @@ function calculateTimeline() {
 
 
     /*
-       The exact calculation:
-
        Appointment
-       - travel
-       - buffer
-       - getting ready
-       = start getting ready
+       - Travel
+       - Buffer
+       - Getting ready
+       = Start getting ready
     */
 
     const leaveBy =
@@ -1271,9 +1472,6 @@ function calculateTimeline() {
 
         leaveBy,
 
-        travelEnd:
-            appointmentMinutes,
-
         readyMinutes,
 
         travelMinutes,
@@ -1288,7 +1486,7 @@ function calculateTimeline() {
 
 
 /* =========================================================
-   RENDER RESULTS
+   RESULTS SCREEN
 ========================================================= */
 
 function renderResults(
@@ -1481,18 +1679,6 @@ function renderResults(
 
 function resetWidget() {
 
-    appointmentTime = "";
-
-    gettingReady =
-        DEFAULTS.gettingReady;
-
-    travel =
-        DEFAULTS.travel;
-
-    buffer =
-        DEFAULTS.buffer;
-
-
     renderInitial();
 
 }
@@ -1500,22 +1686,12 @@ function resetWidget() {
 
 /* =========================================================
    RESPONSIVE CANVAS SCALING
-=========================================================
 
-   Desktop:
-       541 × 375 → scale 1
+   IMPORTANT:
+   This is unchanged conceptually because the integration
+   is already working correctly.
 
-   Mobile:
-       the complete 541 × 375 canvas is scaled
-       proportionally inside the inner frame.
-
-   This preserves:
-       • desktop geometry
-       • beige border
-       • all controls
-       • result timeline
-       • no horizontal scrolling
-       • no clipped bottom half
+   The complete 541 × 375 widget scales as one unit.
 ========================================================= */
 
 function scaleWidget() {
@@ -1565,11 +1741,6 @@ function scaleWidget() {
     const scaleY =
         height / 375;
 
-
-    /*
-       Use whichever scale is smaller so the
-       entire canvas always fits.
-    */
 
     const scale =
         Math.min(
@@ -1643,6 +1814,32 @@ function setupResizeObserver() {
 window.addEventListener(
     "resize",
     scaleWidget
+);
+
+
+/* =========================================================
+   LOAD
+========================================================= */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        setupResizeObserver();
+
+        scaleWidget();
+
+        setTimeout(
+            scaleWidget,
+            50
+        );
+
+        setTimeout(
+            scaleWidget,
+            250
+        );
+
+    }
 );
 
 
