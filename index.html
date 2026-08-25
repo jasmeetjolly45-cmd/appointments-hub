@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>How Long Do I Actually Need?</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    html,
+    body {
+        background: #191919;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   OUTER COMPOSITION
+   613 × 447
+========================================================= */
+
+.widget-outer {
+    position: relative;
+
+    width: 100%;
+    max-width: 613px;
+
+    margin: 0 auto;
+
+    aspect-ratio: 613 / 447;
+
+    background-image: url("background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   INNER FOREST GREEN WIDGET
+   541 × 375
+
+   Percentage positioning preserves the beige frame
+   on desktop AND mobile.
+========================================================= */
+
+.widget-inner {
+    position: absolute;
+
+    left: 5.873%;
+    right: 5.873%;
+    top: 8.054%;
+    bottom: 8.054%;
+
+    overflow: hidden;
+
+    background: #0B3426;
+
+    border: 1px solid rgba(212,175,55,.28);
+
+    color: #F3E8D5;
+}
+
+
+/* =========================================================
+   FIXED DESIGN CANVAS
+
+   The entire interface is built at 541 × 375 and
+   scaled as ONE UNIT on smaller screens.
+
+   This prevents mobile clipping.
+========================================================= */
+
+#app {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 541px;
+    height: 375px;
+
+    transform-origin: top left;
+
+    overflow: hidden;
+
+    font-family: "Inter", sans-serif;
+}
+
+
+/* =========================================================
+   SCREEN
+========================================================= */
+
+.screen {
+    position: relative;
+
+    width: 541px;
+    height: 375px;
+
+    padding: 28px 29px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.eyebrow {
+    margin-bottom: 6px;
+
+    color: #D4AF37;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 7px;
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+}
+
+.title {
+    margin: 0;
+
+    color: #F3E8D5;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 34px;
+
+    line-height: .9;
+
+    font-weight: 600;
+
+    letter-spacing: -.4px;
+}
+
+.subtitle {
+    margin: 7px 0 0;
+
+    max-width: 400px;
+
+    color: rgba(243,232,213,.67);
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 11px;
+
+    line-height: 1.2;
+
+    font-style: italic;
+}
+
+
+/* =========================================================
+   INPUT GRID
+========================================================= */
+
+.inputs {
+    display: grid;
+
+    grid-template-columns:
+        1.45fr
+        1fr
+        1fr
+        1fr;
+
+    gap: 7px;
+
+    margin-top: 19px;
+}
+
+.input-group {
+    min-width: 0;
+}
+
+.input-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: rgba(243,232,213,.68);
+
+    font-size: 6.5px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+input[type="time"],
+input[type="number"] {
+    display: block;
+
+    width: 100%;
+    height: 40px;
+
+    padding: 0 9px;
+
+    border: 1px solid rgba(243,232,213,.16);
+
+    border-radius: 4px;
+
+    outline: none;
+
+    background: #123F30;
+
+    color: #F3E8D5;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    transition:
+        border-color .18s ease,
+        background .18s ease;
+}
+
+input[type="time"]:focus,
+input[type="number"]:focus {
+    border-color: rgba(212,175,55,.72);
+
+    background: #144432;
+}
+
+input::placeholder {
+    color: rgba(243,232,213,.35);
+}
+
+
+/* Chrome / Safari number arrows */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    opacity: .55;
+}
+
+
+/* =========================================================
+   INPUT HINT
+========================================================= */
+
+.input-hint {
+    margin-top: 4px;
+
+    color: rgba(243,232,213,.36);
+
+    font-size: 5.5px;
+
+    line-height: 1.2;
+}
+
+
+/* =========================================================
+   CALCULATE BUTTON
+========================================================= */
+
+.calculate-btn {
+    display: block;
+
+    width: 100%;
+    height: 36px;
+
+    margin-top: 15px;
+
+    padding: 0 15px;
+
+    border: 1px solid #D4AF37;
+
+    border-radius: 4px;
+
+    background: #D4AF37;
+
+    color: #0B3426;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 7.5px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.25px;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        background .18s ease,
+        transform .15s ease;
+}
+
+.calculate-btn:hover {
+    background: #E8CC68;
+}
+
+.calculate-btn:active {
+    transform: scale(.995);
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.error {
+    min-height: 13px;
+
+    margin-top: 5px;
+
+    color: #D99B8F;
+
+    font-size: 6.5px;
+
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   RESULTS HEADER
+========================================================= */
+
+.results-eyebrow {
+    margin-bottom: 5px;
+
+    color: #D4AF37;
+
+    font-size: 7px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+}
+
+.results-title {
+    margin: 0;
+
+    color: #F3E8D5;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 29px;
+
+    line-height: .9;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   MAIN RESULT
+========================================================= */
+
+.main-result {
+    margin-top: 13px;
+
+    padding: 12px 14px;
+
+    border: 1px solid rgba(212,175,55,.34);
+
+    background: #123F30;
+}
+
+.main-result-label {
+    color: rgba(243,232,213,.68);
+
+    font-size: 6.5px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: 1.35px;
+
+    text-transform: uppercase;
+}
+
+.main-result-time {
+    margin-top: 3px;
+
+    color: #F3E8D5;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 37px;
+
+    line-height: .95;
+
+    font-weight: 600;
+
+    letter-spacing: -.4px;
+}
+
+
+/* =========================================================
+   QUICK SUMMARY
+========================================================= */
+
+.quick-summary {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 7px;
+
+    margin-top: 7px;
+}
+
+.summary-card {
+    padding: 8px 10px;
+
+    border: 1px solid rgba(243,232,213,.11);
+
+    background: rgba(18,63,48,.82);
+}
+
+.summary-label {
+    color: rgba(243,232,213,.55);
+
+    font-size: 5.5px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+.summary-time {
+    margin-top: 3px;
+
+    color: #F3E8D5;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 20px;
+
+    line-height: .95;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   TIMELINE
+========================================================= */
+
+.timeline {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        1fr
+        1fr
+        .8fr;
+
+    gap: 5px;
+
+    margin-top: 8px;
+}
+
+.timeline-item {
+    min-width: 0;
+
+    padding: 7px 8px;
+
+    border-left: 2px solid rgba(212,175,55,.48);
+
+    background: rgba(18,63,48,.78);
+}
+
+.timeline-icon {
+    font-size: 10px;
+
+    line-height: 1;
+}
+
+.timeline-label {
+    margin-top: 4px;
+
+    color: rgba(243,232,213,.55);
+
+    font-size: 5.5px;
+
+    line-height: 1;
+
+    font-weight: 700;
+
+    letter-spacing: .75px;
+
+    text-transform: uppercase;
+}
+
+.timeline-time {
+    margin-top: 3px;
+
+    color: #F3E8D5;
+
+    font-size: 7px;
+
+    line-height: 1.25;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CONTEXT MESSAGE
+========================================================= */
+
+.context-message {
+    margin-top: 7px;
+
+    padding: 7px 9px;
+
+    border-top: 1px solid rgba(243,232,213,.1);
+
+    border-bottom: 1px solid rgba(243,232,213,.1);
+
+    color: rgba(243,232,213,.65);
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 9px;
+
+    line-height: 1.15;
+
+    font-style: italic;
+}
+
+
+/* =========================================================
+   RESULTS FOOTER
+========================================================= */
+
+.results-footer {
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 7px;
+}
+
+.reset-btn {
+    height: 25px;
+
+    padding: 0 13px;
+
+    border: 1px solid rgba(243,232,213,.18);
+
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: rgba(243,232,213,.68);
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 6px;
+
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition:
+        border-color .18s ease,
+        color .18s ease,
+        background .18s ease;
+}
+
+.reset-btn:hover {
+    border-color: #D4AF37;
+
+    background: rgba(212,175,55,.05);
+
+    color: #D4AF37;
+}
+
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 1px solid #D4AF37;
+
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   MOBILE
+
+   The composition itself does NOT change.
+
+   The complete 541 × 375 canvas is scaled by JavaScript.
+========================================================= */
+
+@media (max-width: 613px) {
+
+    .widget-outer {
+        width: 100%;
+        max-width: 613px;
+
+        aspect-ratio: 613 / 447;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="widget-outer">
+
+    <div class="widget-inner">
+
+        <div id="app"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   DEFAULT VALUES
+========================================================= */
+
+const DEFAULTS = {
+    gettingReady: 30,
+    travel: 25,
+    buffer: 10
+};
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let appointmentTime = "";
+let gettingReady = DEFAULTS.gettingReady;
+let travel = DEFAULTS.travel;
+let buffer = DEFAULTS.buffer;
+
+
+/* =========================================================
+   FORMAT TIME
+========================================================= */
+
+function formatTime(totalMinutes) {
+
+    /*
+       Normalize to a 24-hour clock.
+
+       This is what makes midnight crossings work.
+
+       Example:
+       00:30 - 60 minutes
+       = -30
+       normalized to 1410
+       = 11:30 PM
+    */
+
+    totalMinutes =
+        ((totalMinutes % 1440) + 1440) % 1440;
+
+
+    const hours24 =
+        Math.floor(
+            totalMinutes / 60
+        );
+
+    const minutes =
+        totalMinutes % 60;
+
+
+    const suffix =
+        hours24 >= 12
+            ? "PM"
+            : "AM";
+
+
+    let hours12 =
+        hours24 % 12;
+
+
+    if (hours12 === 0) {
+        hours12 = 12;
+    }
+
+
+    return (
+        hours12 +
+        ":" +
+        String(minutes).padStart(2, "0") +
+        " " +
+        suffix
+    );
+
+}
+
+
+/* =========================================================
+   PARSE TIME INPUT
+========================================================= */
+
+function parseTime(timeString) {
+
+    if (
+        !timeString ||
+        !/^\d{2}:\d{2}$/.test(timeString)
+    ) {
+
+        return null;
+
+    }
+
+
+    const [
+        hours,
+        minutes
+    ] =
+        timeString
+            .split(":")
+            .map(Number);
+
+
+    if (
+        hours < 0 ||
+        hours > 23 ||
+        minutes < 0 ||
+        minutes > 59
+    ) {
+
+        return null;
+
+    }
+
+
+    return (
+        hours * 60 +
+        minutes
+    );
+
+}
+
+
+/* =========================================================
+   FORMAT DURATION
+========================================================= */
+
+function formatDuration(
+    totalMinutes
+) {
+
+    if (
+        totalMinutes === 0
+    ) {
+
+        return "0 min";
+
+    }
+
+
+    const hours =
+        Math.floor(
+            totalMinutes / 60
+        );
+
+    const minutes =
+        totalMinutes % 60;
+
+
+    const parts = [];
+
+
+    if (hours > 0) {
+
+        parts.push(
+            hours +
+            (
+                hours === 1
+                    ? " hr"
+                    : " hrs"
+            )
+        );
+
+    }
+
+
+    if (minutes > 0) {
+
+        parts.push(
+            minutes +
+            " min"
+        );
+
+    }
+
+
+    return parts.join(" ");
+
+}
+
+
+/* =========================================================
+   TIMELINE RANGE
+========================================================= */
+
+function timeRange(
+    start,
+    end
+) {
+
+    return (
+        formatTime(start) +
+        " → " +
+        formatTime(end)
+    );
+
+}
+
+
+/* =========================================================
+   CONTEXT MESSAGE
+========================================================= */
+
+function getContextMessage(
+    bufferMinutes
+) {
+
+    if (
+        bufferMinutes >= 15
+    ) {
+
+        return "🌿 You've built in some breathing room.";
+
+    }
+
+
+    if (
+        bufferMinutes >= 5
+    ) {
+
+        return "🕐 A reasonable buffer — just keep an eye on the clock.";
+
+    }
+
+
+    return "⚠️ That's a tight schedule. Consider leaving a little extra time.";
+
+}
+
+
+/* =========================================================
+   RENDER INITIAL SCREEN
+========================================================= */
+
+function renderInitial() {
+
+    document.getElementById(
+        "app"
+    ).innerHTML = `
+
+        <div class="screen">
+
+            <div class="eyebrow">
+                TIME PLANNING UTILITY
+            </div>
+
+
+            <h1 class="title">
+                ⏰ How Long Do I Actually Need?
+            </h1>
+
+
+            <p class="subtitle">
+                Work backwards from your appointment — without the last-minute rush.
+            </p>
+
+
+            <div class="inputs">
+
+                <div class="input-group">
+
+                    <label
+                        class="input-label"
+                        for="appointment"
+                    >
+                        APPOINTMENT TIME
+                    </label>
+
+                    <input
+                        id="appointment"
+                        type="time"
+                        aria-label="Appointment time"
+                    >
+
+                    <div class="input-hint">
+                        e.g. 5:00 PM
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label
+                        class="input-label"
+                        for="gettingReady"
+                    >
+                        GETTING READY
+                    </label>
+
+                    <input
+                        id="gettingReady"
+                        type="number"
+                        min="0"
+                        max="240"
+                        step="1"
+                        value="${DEFAULTS.gettingReady}"
+                        inputmode="numeric"
+                    >
+
+                    <div class="input-hint">
+                        minutes
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label
+                        class="input-label"
+                        for="travel"
+                    >
+                        TRAVEL TIME
+                    </label>
+
+                    <input
+                        id="travel"
+                        type="number"
+                        min="0"
+                        max="240"
+                        step="1"
+                        value="${DEFAULTS.travel}"
+                        inputmode="numeric"
+                    >
+
+                    <div class="input-hint">
+                        minutes
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label
+                        class="input-label"
+                        for="buffer"
+                    >
+                        BUFFER
+                    </label>
+
+                    <input
+                        id="buffer"
+                        type="number"
+                        min="0"
+                        max="120"
+                        step="1"
+                        value="${DEFAULTS.buffer}"
+                        inputmode="numeric"
+                    >
+
+                    <div class="input-hint">
+                        extra minutes
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="calculate-btn"
+                onclick="calculateTimeline()"
+            >
+                CALCULATE MY TIME
+            </button>
+
+
+            <div
+                id="error"
+                class="error"
+                aria-live="polite"
+            ></div>
+
+        </div>
+
+    `;
+
+
+    requestAnimationFrame(
+        scaleWidget
+    );
+
+}
+
+
+/* =========================================================
+   READ AND VALIDATE NUMBER
+========================================================= */
+
+function readDuration(
+    id,
+    min,
+    max
+) {
+
+    const element =
+        document.getElementById(id);
+
+
+    if (!element) {
+        return null;
+    }
+
+
+    const value =
+        Number(element.value);
+
+
+    if (
+        !Number.isFinite(value)
+    ) {
+
+        return null;
+
+    }
+
+
+    if (
+        value < min ||
+        value > max
+    ) {
+
+        return null;
+
+    }
+
+
+    return Math.round(value);
+
+}
+
+
+/* =========================================================
+   CALCULATE
+========================================================= */
+
+function calculateTimeline() {
+
+    const error =
+        document.getElementById(
+            "error"
+        );
+
+
+    error.textContent = "";
+
+
+    const appointment =
+        document.getElementById(
+            "appointment"
+        ).value;
+
+
+    if (!appointment) {
+
+        error.textContent =
+            "Please enter your appointment time.";
+
+        return;
+
+    }
+
+
+    const appointmentMinutes =
+        parseTime(
+            appointment
+        );
+
+
+    if (
+        appointmentMinutes === null
+    ) {
+
+        error.textContent =
+            "Please enter a valid appointment time.";
+
+        return;
+
+    }
+
+
+    const readyMinutes =
+        readDuration(
+            "gettingReady",
+            0,
+            240
+        );
+
+
+    if (
+        readyMinutes === null
+    ) {
+
+        error.textContent =
+            "Getting-ready time must be between 0 and 240 minutes.";
+
+        return;
+
+    }
+
+
+    const travelMinutes =
+        readDuration(
+            "travel",
+            0,
+            240
+        );
+
+
+    if (
+        travelMinutes === null
+    ) {
+
+        error.textContent =
+            "Travel time must be between 0 and 240 minutes.";
+
+        return;
+
+    }
+
+
+    const bufferMinutes =
+        readDuration(
+            "buffer",
+            0,
+            120
+        );
+
+
+    if (
+        bufferMinutes === null
+    ) {
+
+        error.textContent =
+            "Buffer must be between 0 and 120 minutes.";
+
+        return;
+
+    }
+
+
+    /*
+       The exact calculation:
+
+       Appointment
+       - travel
+       - buffer
+       - getting ready
+       = start getting ready
+    */
+
+    const leaveBy =
+        appointmentMinutes -
+        travelMinutes;
+
+
+    const bufferStart =
+        leaveBy -
+        bufferMinutes;
+
+
+    const gettingReadyStart =
+        bufferStart -
+        readyMinutes;
+
+
+    const totalNeeded =
+        readyMinutes +
+        bufferMinutes +
+        travelMinutes;
+
+
+    renderResults({
+
+        appointment:
+            appointmentMinutes,
+
+        gettingReadyStart,
+
+        gettingReadyEnd:
+            bufferStart,
+
+        bufferStart,
+
+        leaveBy,
+
+        travelEnd:
+            appointmentMinutes,
+
+        readyMinutes,
+
+        travelMinutes,
+
+        bufferMinutes,
+
+        totalNeeded
+
+    });
+
+}
+
+
+/* =========================================================
+   RENDER RESULTS
+========================================================= */
+
+function renderResults(
+    data
+) {
+
+    document.getElementById(
+        "app"
+    ).innerHTML = `
+
+        <div class="screen">
+
+            <div class="results-eyebrow">
+                ✨ YOUR TIMELINE
+            </div>
+
+
+            <h2 class="results-title">
+                Here's when to start.
+            </h2>
+
+
+            <div class="main-result">
+
+                <div class="main-result-label">
+                    START GETTING READY BY
+                </div>
+
+
+                <div class="main-result-time">
+                    ${formatTime(
+                        data.gettingReadyStart
+                    )}
+                </div>
+
+            </div>
+
+
+            <div class="quick-summary">
+
+                <div class="summary-card">
+
+                    <div class="summary-label">
+                        🚗 LEAVE BY
+                    </div>
+
+                    <div class="summary-time">
+                        ${formatTime(
+                            data.leaveBy
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="summary-label">
+                        📅 APPOINTMENT
+                    </div>
+
+                    <div class="summary-time">
+                        ${formatTime(
+                            data.appointment
+                        )}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        🚿
+                    </div>
+
+                    <div class="timeline-label">
+                        Get ready
+                    </div>
+
+                    <div class="timeline-time">
+                        ${timeRange(
+                            data.gettingReadyStart,
+                            data.gettingReadyEnd
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        🕐
+                    </div>
+
+                    <div class="timeline-label">
+                        Buffer
+                    </div>
+
+                    <div class="timeline-time">
+                        ${timeRange(
+                            data.bufferStart,
+                            data.leaveBy
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        🚗
+                    </div>
+
+                    <div class="timeline-label">
+                        Travel
+                    </div>
+
+                    <div class="timeline-time">
+                        ${timeRange(
+                            data.leaveBy,
+                            data.appointment
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-icon">
+                        📅
+                    </div>
+
+                    <div class="timeline-label">
+                        Appointment
+                    </div>
+
+                    <div class="timeline-time">
+                        ${formatTime(
+                            data.appointment
+                        )}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="context-message">
+                ${getContextMessage(
+                    data.bufferMinutes
+                )}
+            </div>
+
+
+            <div class="results-footer">
+
+                <button
+                    type="button"
+                    class="reset-btn"
+                    onclick="resetWidget()"
+                >
+                    ↻ RESET
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+
+    requestAnimationFrame(
+        scaleWidget
+    );
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+function resetWidget() {
+
+    appointmentTime = "";
+
+    gettingReady =
+        DEFAULTS.gettingReady;
+
+    travel =
+        DEFAULTS.travel;
+
+    buffer =
+        DEFAULTS.buffer;
+
+
+    renderInitial();
+
+}
+
+
+/* =========================================================
+   RESPONSIVE CANVAS SCALING
+=========================================================
+
+   Desktop:
+       541 × 375 → scale 1
+
+   Mobile:
+       the complete 541 × 375 canvas is scaled
+       proportionally inside the inner frame.
+
+   This preserves:
+       • desktop geometry
+       • beige border
+       • all controls
+       • result timeline
+       • no horizontal scrolling
+       • no clipped bottom half
+========================================================= */
+
+function scaleWidget() {
+
+    const inner =
+        document.querySelector(
+            ".widget-inner"
+        );
+
+    const app =
+        document.getElementById(
+            "app"
+        );
+
+
+    if (
+        !inner ||
+        !app
+    ) {
+
+        return;
+
+    }
+
+
+    const width =
+        inner.clientWidth;
+
+    const height =
+        inner.clientHeight;
+
+
+    if (
+        width <= 0 ||
+        height <= 0
+    ) {
+
+        return;
+
+    }
+
+
+    const scaleX =
+        width / 541;
+
+
+    const scaleY =
+        height / 375;
+
+
+    /*
+       Use whichever scale is smaller so the
+       entire canvas always fits.
+    */
+
+    const scale =
+        Math.min(
+            scaleX,
+            scaleY
+        );
+
+
+    app.style.transform =
+        `scale(${scale})`;
+
+    app.style.left = "0px";
+    app.style.top = "0px";
+
+}
+
+
+/* =========================================================
+   RESIZE OBSERVER
+========================================================= */
+
+let resizeObserver = null;
+
+
+function setupResizeObserver() {
+
+    const inner =
+        document.querySelector(
+            ".widget-inner"
+        );
+
+
+    if (
+        !inner ||
+        typeof ResizeObserver === "undefined"
+    ) {
+
+        return;
+
+    }
+
+
+    if (resizeObserver) {
+
+        resizeObserver.disconnect();
+
+    }
+
+
+    resizeObserver =
+        new ResizeObserver(
+            () => {
+
+                scaleWidget();
+
+            }
+        );
+
+
+    resizeObserver.observe(
+        inner
+    );
+
+}
+
+
+/* =========================================================
+   WINDOW RESIZE
+========================================================= */
+
+window.addEventListener(
+    "resize",
+    scaleWidget
+);
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+renderInitial();
+
+setupResizeObserver();
+
+requestAnimationFrame(
+    scaleWidget
+);
+
+setTimeout(
+    scaleWidget,
+    50
+);
+
+setTimeout(
+    scaleWidget,
+    250
+);
+
+</script>
+
+</body>
+</html>
